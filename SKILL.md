@@ -38,7 +38,7 @@ tanpa internet, tidak mengubah apa pun di Mac.
 | Kernel panic 60 hari ≥3 / ≥1 | 2 / 1 |
 | Kamera/Wi-Fi/Bluetooth tidak terdeteksi | 1 masing-masing |
 | Cek fisik: seri beda, layar cacat, baterai kembung, Diagnostics error | 2 masing-masing |
-| Cek fisik: engsel, bodi, keyboard, trackpad, port, panas | 1 masing-masing |
+| Cek fisik: True Tone hilang, engsel, bodi, keyboard, trackpad, port, panas | 1 masing-masing |
 | Cek fisik: Touch ID, speaker/mic, kamera/koneksi, bekas bongkar/air | 0.5 masing-masing |
 
 **BLOCKER** (skor maksimal 3, jangan bayar): Activation Lock aktif, Find My aktif,

@@ -137,8 +137,9 @@ ask() {
 
 if [ "$AUTO" = 0 ]; then
   echo "== Cek fisik (jawab y=aman, n=bermasalah, s=lewati) =="
-  ask 2 "Nomor seri di bodi bawah SAMA dengan nomor seri di atas?" "Nomor seri bodi beda (bodi/logic board ganti atau barang bermasalah)"
+  ask 2 "Nomor seri di bodi bawah (dan dus, bila ada) SAMA dengan nomor seri di atas?" "Nomor seri bodi/dus beda (bodi/logic board ganti atau barang bermasalah)"
   ask 2 "Layar bebas dead pixel, garis, noda/coating mengelupas, bayangan, backlight bocor? (tes warna penuh putih/hitam/merah/hijau/biru)" "Ada cacat layar"
+  ask 1 "True Tone masih ada di System Settings > Displays? (model 2018 ke atas; y bila model lama tanpa True Tone)" "True Tone hilang (layar kemungkinan pernah diganti non-ori)"
   ask 1 "Engsel kokoh, layar tidak turun sendiri, tidak berkedip/gelap saat dibuka-tutup pelan?" "Masalah engsel/kabel layar (flexgate)"
   ask 2 "Bodi bawah rata, trackpad tidak terangkat, laptop tidak goyang di meja? (tanda baterai kembung)" "Indikasi baterai kembung, berbahaya"
   ask 1 "Bodi bebas penyok/retak/bengkok? (baret halus = y)" "Bodi penyok/retak"

@@ -126,7 +126,7 @@ system_profiler SPDisplaysDataType 2>/dev/null | awk -F': ' '/Resolution/{sub(/^
 # ask <bobot|B> "<pertanyaan>" "<catatan bila jawaban n>"
 ask() {
   while :; do
-    read -r -p "  $2 [y/n/s=skip] " a
+    read -r -p "  $2 [y/n/s=skip] " a || a=s
     case "$a" in
       y|Y) return ;;
       n|N) if [ "$1" = B ]; then block "$3"; else deduct "$1" "$3"; fi; return ;;
@@ -138,6 +138,18 @@ ask() {
 if [ "$AUTO" = 0 ]; then
   echo "== Cek fisik (jawab y=aman, n=bermasalah, s=lewati) =="
   ask 2 "Nomor seri di bodi bawah (dan dus, bila ada) SAMA dengan nomor seri di atas?" "Nomor seri bodi/dus beda (bodi/logic board ganti atau barang bermasalah)"
+  # Tes layar: halaman warna penuh, klik/spasi ganti warna, Esc keluar
+  t="${TMPDIR:-/tmp}/tes-layar.html"
+  cat > "$t" <<'HTML'
+<!doctype html><title>Tes layar</title><style>html,body{margin:0;height:100%;cursor:none}p{font:20px sans-serif;color:#888;text-align:center;padding-top:40vh}</style>
+<body><p>Klik untuk layar penuh &amp; ganti warna. Spasi/klik = warna berikutnya, Esc = keluar.</p><script>
+var c=["#fff","#000","#f00","#0f0","#00f","#808080"],i=-1;
+function next(){if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
+i=(i+1)%c.length;document.body.innerHTML="";document.body.style.background=c[i];}
+onclick=next;onkeydown=function(e){if(e.key==" ")next();};
+</script>
+HTML
+  open "$t" 2>/dev/null && echo "  Tes layar dibuka di browser: cek tiap warna, cari titik mati/garis/noda/bayangan."
   ask 2 "Layar bebas dead pixel, garis, noda/coating mengelupas, bayangan, backlight bocor? (tes warna penuh putih/hitam/merah/hijau/biru)" "Ada cacat layar"
   ask 1 "True Tone masih ada di System Settings > Displays? (model 2018 ke atas; y bila model lama tanpa True Tone)" "True Tone hilang (layar kemungkinan pernah diganti non-ori)"
   ask 1 "Engsel kokoh, layar tidak turun sendiri, tidak berkedip/gelap saat dibuka-tutup pelan?" "Masalah engsel/kabel layar (flexgate)"
